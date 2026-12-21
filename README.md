@@ -182,17 +182,14 @@ To maintain a strict dependency boundary, `github.com/gin-gonic/gin` and `go.mon
 
 ## Build & Test
 
-### Run Unit Tests
-```bash
-go test -race -v ./...
-```
+Prerequisites: Go `1.27.4` (the version specified in `go.mod`) and GNU Make. The race-enabled tests require a Go toolchain that supports the race detector, CGO enabled, and a C compiler. Linting requires a compatible `golangci-lint` v2 installation; it is not installed automatically.
 
-### Run Linter
-```bash
-golangci-lint run ./...
-```
+Run `make help` to list the available targets:
 
-### Build Binary
 ```bash
-go build -o bin/server .
+make help
+make build
+make test
+make lint
+make clean
 ```
