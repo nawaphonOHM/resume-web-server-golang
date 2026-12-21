@@ -24,4 +24,10 @@ test:
 	go test -race -v ./...
 
 lint:
-	golangci-lint run ./...
+	bash ./ai-cheat-detector.sh
+	@if command -v golangci-lint >/dev/null 2>&1; then \
+		golangci-lint run --timeout=5m; \
+	else \
+		printf '%s\n' 'golangci-lint not found; running go vet instead'; \
+		go vet ./...; \
+	fi
