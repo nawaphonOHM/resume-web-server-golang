@@ -1,0 +1,24 @@
+{
+  "name": "Resume Web Server (Go)",
+  "image": "mcr.microsoft.com/devcontainers/go:1.27-bookworm",
+  "updateRemoteUserUID": true,
+  "containerEnv": {
+    "GOTOOLCHAIN": "auto",
+    "OHM9996_OTEL_ENABLED": "false"
+  },
+  "postCreateCommand": "go mod download",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Resume web server",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go"
+      ]
+    }
+  }
+}
